@@ -125,8 +125,8 @@ test("checked-in provider copy preserves group reads and the fourteen-tool scope
 
   const localBeta = await readFile(path.join(ROOT, "docs", "local-beta.md"), "utf8");
   assert.match(localBeta, /OAuth Read only and Read and act both discover the same fourteen messaging tools/);
-  assert.match(localBeta, /API-key Read only: exactly ten tools/);
-  assert.match(localBeta, /API-key Read and act: exactly fifteen tools/);
+  assert.match(localBeta, /API-key Read only: exactly eleven tools/);
+  assert.match(localBeta, /API-key Read and act: exactly sixteen tools/);
 
   const claudeSubmission = await readFile(
     path.join(ROOT, "docs", "submission", "claude-connector.md"),
