@@ -65,8 +65,8 @@ installation, but it is not the public MCP submission target.
 
 ## MCP and identity checks
 
-- OAuth discovery exposes exactly thirteen messaging tools for both access levels. Read-only grants can
-  use ten read tools; the three action tools return `insufficient_scope` before validation
+- OAuth discovery exposes exactly fourteen messaging tools for both access levels. Read-only grants can
+  use eleven read tools; the three action tools return `insufficient_scope` before validation
   or dispatch when the grant lacks write scopes.
 - OAuth discovery also exposes twenty-nine optional area tools (reports, templates, campaigns,
   calendar, invoices, contact edits, iMessage extras, calendar booking). Each runs only when the
@@ -93,14 +93,14 @@ served token requires a separate platform change and deployment gate.
 
 ## Review tests and release notes
 
-Use [reviewer-test-matrix.md](reviewer-test-matrix.md). It contains the exact thirteen messaging tools, the twenty-nine area tools,
+Use [reviewer-test-matrix.md](reviewer-test-matrix.md). It contains the exact fourteen messaging tools, the twenty-nine area tools,
 five positive cases, three negative cases, fixture requirements, expected result shapes, and reset
 steps.
 
 Release notes:
 
 > Initial public submission of iBluSend 1.5.0. The plugin connects one consented iBluSend workspace
-> to ten read tools and three separately scoped action tools, plus optional areas the person ticks
+> to eleven read tools and three separately scoped action tools, plus optional areas the person ticks
 > on the Connect screen: reports, templates, campaigns, calendar, invoices, contact edits, iMessage
 > extras and calendar booking. It includes guarded inbox
 > triage, one-to-one draft and send, contact/device compliance, and one workflow per area. Area

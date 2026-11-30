@@ -27,6 +27,7 @@ fresh Read and act grant for the action cases. Each grant must show and bind onl
 | Tool | Scope | `readOnlyHint` | `destructiveHint` | `openWorldHint` |
 |---|---|---:|---:|---:|
 | `get_conversation` | `messages:read` | true | false | false |
+| `list_conversations` | `messages:read` | true | false | false |
 | `list_devices` | `workspace:read` | true | false | false |
 | `check_message_status` | `messages:read` | true | false | false |
 | `get_opt_out_status` | `contacts:read` | true | false | false |
@@ -40,7 +41,7 @@ fresh Read and act grant for the action cases. Each grant must show and bind onl
 | `opt_out` | `contacts:write` | false | true | true |
 | `set_bot_status` | `automation:write` | false | true | false |
 
-Both access levels discover these thirteen messaging tools. Read only executes the first ten. The
+Both access levels discover these fourteen messaging tools. Read only executes the first eleven. The
 last three must fail with `insufficient_scope` before argument validation or dispatch until the user
 grants Read and act.
 

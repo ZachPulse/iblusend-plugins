@@ -95,7 +95,7 @@ test("package has fifteen shared skills and an issued OpenAI app mapping", async
   await assert.rejects(readFile(path.join(PLUGIN, ".app.json")), /ENOENT/);
 });
 
-test("checked-in provider copy preserves group reads and the thirteen-tool scope challenge", async () => {
+test("checked-in provider copy preserves group reads and the fourteen-tool scope challenge", async () => {
   const inboxSkill = await readFile(
     path.join(PLUGIN, "skills", "inbox-triage", "SKILL.md"),
     "utf8",
@@ -109,24 +109,24 @@ test("checked-in provider copy preserves group reads and the thirteen-tool scope
   assert.doesNotMatch(contactSkill, /`(?:create_contact|update_contact)`/);
 
   const readme = await readFile(path.join(PLUGIN, "README.md"), "utf8");
-  assert.match(readme, /Every OAuth grant discovers the same\nthirteen messaging tools\./);
+  assert.match(readme, /Every OAuth grant discovers the same\nfourteen messaging tools\./);
   assert.match(readme, /the three action tools return\nan `insufficient_scope` challenge before validation or dispatch/);
   assert.doesNotMatch(readme, /Read-only grants discover only read\ntools/);
 
   const checklist = await readFile(path.join(PLUGIN, "SUBMISSION_CHECKLIST.md"), "utf8");
-  assert.match(checklist, /OAuth discovery exposes the thirteen messaging tools for both access levels/);
+  assert.match(checklist, /OAuth discovery exposes the fourteen messaging tools for both access levels/);
   assert.match(checklist, /Read-only action calls return `insufficient_scope` before validation or dispatch/);
   assert.doesNotMatch(checklist, /Read-only access discovers eight tools/);
 
   const openAiSubmission = await readFile(path.join(ROOT, "docs", "submission", "openai.md"), "utf8");
-  assert.match(openAiSubmission, /OAuth discovery exposes exactly thirteen messaging tools for both access levels/);
+  assert.match(openAiSubmission, /OAuth discovery exposes exactly fourteen messaging tools for both access levels/);
   assert.match(openAiSubmission, /return `insufficient_scope` before validation\s+or dispatch/);
   assert.doesNotMatch(openAiSubmission, /expose exactly eight and eleven tools respectively/);
 
   const localBeta = await readFile(path.join(ROOT, "docs", "local-beta.md"), "utf8");
-  assert.match(localBeta, /OAuth Read only and Read and act both discover the same thirteen messaging tools/);
-  assert.match(localBeta, /API-key Read only: exactly ten tools/);
-  assert.match(localBeta, /API-key Read and act: exactly fifteen tools/);
+  assert.match(localBeta, /OAuth Read only and Read and act both discover the same fourteen messaging tools/);
+  assert.match(localBeta, /API-key Read only: exactly eleven tools/);
+  assert.match(localBeta, /API-key Read and act: exactly sixteen tools/);
 
   const claudeSubmission = await readFile(
     path.join(ROOT, "docs", "submission", "claude-connector.md"),

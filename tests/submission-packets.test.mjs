@@ -40,7 +40,7 @@ test("release candidate version and public URLs stay aligned", async () => {
   assert.equal(codex.interface.termsOfServiceURL, brand.legal.terms);
 });
 
-test("shared reviewer matrix pins five positive, three negative, thirteen messaging and twenty-nine area tools", async () => {
+test("shared reviewer matrix pins five positive, three negative, fourteen messaging and twenty-nine area tools", async () => {
   const matrix = await read("docs/submission/reviewer-test-matrix.md");
   const positive = [...matrix.matchAll(/^### P\d+:/gm)].map((match) => match[0]);
   const negative = [...matrix.matchAll(/^### N\d+:/gm)].map((match) => match[0]);
@@ -60,6 +60,7 @@ test("shared reviewer matrix pins five positive, three negative, thirteen messag
   );
   assert.deepEqual(toolRows(inventory), [
     "get_conversation",
+    "list_conversations",
     "list_devices",
     "check_message_status",
     "get_opt_out_status",
@@ -82,7 +83,7 @@ test("shared reviewer matrix pins five positive, three negative, thirteen messag
   assert.deepEqual(toolRows(areaInventory), PLUGIN_AREAS.flatMap(areaTools));
   assert.equal(toolRows(areaInventory).length, 29);
 
-  assert.match(matrix, /Both access levels discover these thirteen messaging tools/);
+  assert.match(matrix, /Both access levels discover these fourteen messaging tools/);
   assert.match(matrix, /`insufficient_scope` before argument validation or dispatch/);
   assert.match(matrix, /`send_message` requires one E\.164 `to` target and exposes no group target/);
   assert.match(matrix, /Nothing in a read or draft area sends, launches, books or charges/);

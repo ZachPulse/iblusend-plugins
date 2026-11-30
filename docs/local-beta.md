@@ -46,15 +46,15 @@ curl --fail-with-body --silent --show-error \
 
 Record counts and tool names, not response payloads containing workspace or contact data.
 
-- API-key Read only: exactly ten tools.
-- API-key Read and act: exactly fifteen tools.
-- OAuth Read only and Read and act both discover the same thirteen messaging tools. Under Read only,
+- API-key Read only: exactly eleven tools.
+- API-key Read and act: exactly sixteen tools.
+- OAuth Read only and Read and act both discover the same fourteen messaging tools. Under Read only,
   each action tool returns `insufficient_scope` before validation or dispatch.
-- OAuth grants also discover the sixteen area tools. Each returns `insufficient_scope` unless its
+- OAuth grants also discover the twenty-nine area tools. Each returns `insufficient_scope` unless its
   area was ticked on the Connect screen; template and campaign drafts also need Read and act.
 - A held-back tool call returns an MCP method/tool error before dispatch.
 - A hidden send argument, live iMessage probe, group creation, or group-media attempt is rejected.
-- The advanced non-public resource remains eighteen tools in the platform regression suite.
+- The advanced non-public resource remains forty-seven core tools in the platform regression suite.
 
 The first two counts are the compatible public-route API-key contract. They do not prove provider
 OAuth discovery, which intentionally holds back two contact-write tools and every group-send target.
@@ -83,7 +83,7 @@ Verify:
 
 ChatGPT developer-mode end-to-end OAuth uses the registered iBluSend MCP connection referenced by
 `.app.json`. Confirm a fresh install opens the iBluSend consent flow, binds exactly one workspace,
-and exposes the thirteen messaging tools after either choice, plus the area tools. Under Read only, confirm one action-tool call returns
+and exposes the fourteen messaging tools after either choice, plus the area tools. Under Read only, confirm one action-tool call returns
 `insufficient_scope` before validation or dispatch. Confirm the OAuth `send_message` schema accepts
 only a 1:1 `to` target and rejects `group_chat_id` before dispatch.
 
