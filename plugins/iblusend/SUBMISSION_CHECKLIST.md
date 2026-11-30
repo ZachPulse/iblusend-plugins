@@ -4,7 +4,7 @@
 - [ ] Package version is `1.5.0` everywhere.
 - [ ] MCP resource is exactly `https://api.iblusend.com/functions/v1/agent-api/v1/mcp/public`.
 - [ ] OAuth discovery, PKCE, workspace consent, scopes, refresh, and revocation pass served tests.
-- [ ] OAuth discovery exposes the thirteen messaging tools for both access levels; Read-only action calls return `insufficient_scope` before validation or dispatch.
+- [ ] OAuth discovery exposes the fourteen messaging tools for both access levels; Read-only action calls return `insufficient_scope` before validation or dispatch.
 - [ ] OAuth discovery exposes the twenty-nine area tools; a call without its ticked area (or, for a draft or act tool, without Read and act) returns `insufficient_scope`.
 - [ ] The MCP server accepts every scope this package requests, and the Connect screen leaves every optional area unticked.
 - [ ] No read or draft area tool sends, launches, books or charges: campaign drafts need Launch in the app, booking links need Schedule or Save, invoice drafts need Send.

@@ -9,7 +9,7 @@ providers to the same workspace-bound MCP resource and supplies eleven provider-
 - one workflow for each optional area: reports, templates, campaigns, calendar, invoices, contact
   edits, iMessage extras, and calendar booking.
 
-Every OAuth grant discovers thirteen messaging tools: ten read tools and three action tools that
+Every OAuth grant discovers fourteen messaging tools: eleven read tools and three action tools that
 need Read and act. On the Connect screen the person can also tick optional areas (reports,
 templates, campaigns, calendar, invoices, and the owner-only workflows, BluBot, Switch bots on and
 off, and voice agents).

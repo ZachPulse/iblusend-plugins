@@ -197,7 +197,7 @@ test("iBluSend pins Claude CIMD OAuth while Codex and white-label packages stay 
     path.join(iblusendOutput, "plugins", "iblusend", "README.md"),
     "utf8",
   );
-  assert.match(readme, /Every OAuth grant discovers the same\nthirteen messaging tools\./);
+  assert.match(readme, /Every OAuth grant discovers the same\nfourteen messaging tools\./);
   assert.match(
     readme,
     /the three action tools return\nan `insufficient_scope` challenge before validation or dispatch/,
@@ -210,7 +210,7 @@ test("iBluSend pins Claude CIMD OAuth while Codex and white-label packages stay 
   );
   assert.match(
     checklist,
-    /OAuth discovery exposes the thirteen messaging tools for both access levels; Read-only action calls return `insufficient_scope` before validation or dispatch\./,
+    /OAuth discovery exposes the fourteen messaging tools for both access levels; Read-only action calls return `insufficient_scope` before validation or dispatch\./,
   );
   assert.doesNotMatch(checklist, /Read-only access discovers eight tools/);
 });
