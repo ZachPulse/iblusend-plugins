@@ -12,7 +12,7 @@ providers to the same workspace-bound MCP resource and supplies eleven provider-
 Every OAuth grant discovers fourteen messaging tools: eleven read tools and three action tools that
 need Read and act. On the Connect screen the person can also tick optional areas (reports,
 templates, campaigns, calendar, invoices, and the owner-only workflows, BluBot, Switch bots on and
-off, and voice agents).
+off, voice agents, Edit voice agents, Make voice agents live, and Give voice agents a phone number).
 Each area is its own OAuth scope; a call without it returns `insufficient_scope`. Nothing in a read
 or draft area sends, launches, books, or charges: drafts and booking links wait for the person to
 press the button in the app. Three areas act under Read and act: contact edits, iMessage extras, and
@@ -24,9 +24,13 @@ engine, does not bypass iBluSend compliance controls, and does not ship credenti
 
 ## Repository status
 
-Version `1.5.0` teaches the bot builder to switch a bot on or off and to add text knowledge, and
-asks for the new Switch bots on and off box (`bot_live:write`, Read and act only, beside BluBot). A
-bot goes on only after the owner says yes to a preview of everyone it will reach. Version 1.4.0
+Version `1.6.0` teaches the voice agents skill every server voice tool, and asks for three new
+boxes beside Voice agents (Read and act only): Edit voice agents (`voice_edit:write`), Make voice
+agents live (`voice_live:write`) and Give voice agents a phone number (`voice_number:write`). An
+edit changes only an agent that takes no calls, a test turn is text only, and an agent goes live or
+gets a number only after the owner says yes to a preview. Version 1.5.0 taught the bot builder to
+switch a bot on or off and to add text knowledge, and asked for the Switch bots on and off box
+(`bot_live:write`). Version 1.4.0
 added the workflow builder, bot builder, voice agents and past texts skills. Version 1.3.0 added
 the contact edits, iMessage extras, and calendar booking skills. It has **not** been submitted to or published in Anthropic's or OpenAI's provider
 directory. The Grok Build copy (`plugins/iblusend-grok`) is listed through a pull request to

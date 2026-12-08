@@ -984,6 +984,10 @@ function builderTableRows() {
       const liveTools = area.liveTools.map((tool) => `\`${tool}\``).join(", ");
       rows.push(`| ${area.liveLabel} (with ${area.label}) | none | \`${area.liveScope}\` | ${liveTools} |`);
     }
+    for (const right of area.actRights ?? []) {
+      const actTools = right.tools.map((tool) => `\`${tool}\``).join(", ");
+      rows.push(`| ${right.label} (with ${area.label}) | none | \`${right.scope}\` | ${actTools} |`);
+    }
     return rows;
   }).join("\n");
 }
@@ -1024,7 +1028,7 @@ Authorization header to this package.
 - \`calendar-booking\`: book, move or cancel an appointment in chat after a preview and a yes.
 - \`workflow-builder\`: build and edit workflow drafts the owner publishes in the app.
 - \`bot-builder\`: build, edit and teach chat bots; new bots start off and go on only after the owner's yes to a preview.
-- \`voice-agents\`: propose a voice agent prompt or greeting the owner applies in Voice Studio.
+- \`voice-agents\`: build, edit and test voice agents that take no calls, propose changes to ones that do, and go live or add a number only after the owner's yes to a preview.
 - \`past-texts\`: read the past texts the owner copied from their Mac.
 
 ## Messaging tools
@@ -1068,7 +1072,11 @@ Saving in a builder area changes a draft only. A workflow waits for Publish in t
 and a voice agent proposal waits for Apply in Voice Studio. A bot is created switched off. It goes
 on when the owner switches it on in the app, or, on a connection that also ticked Switch bots on and
 off (Read and act only), after the owner says yes to a switch-on preview in a later turn: the AI
-never switches a bot on by itself. Past texts only read.
+never switches a bot on by itself. A voice agent edit or a new voice agent changes only an agent
+that is switched off with no number. On a connection that also ticked Make voice agents live or Give
+voice agents a phone number (Read and act only), an agent goes live or gets a number only after the
+owner says yes to a preview in a later turn: the AI never does either by itself. A voice test turn is
+text only and places no call. Past texts only read.
 `;
 }
 

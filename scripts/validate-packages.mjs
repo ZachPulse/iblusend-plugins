@@ -19,6 +19,7 @@ import {
   renderBotLiveSection,
   renderBuilderAccessSection,
   renderDraftOnlySection,
+  renderVoiceLiveSection,
 } from "./builder-skills.mjs";
 
 const REQUIRED_SKILLS = [
@@ -118,6 +119,12 @@ const IBLUSEND_CLAUDE_OAUTH = Object.freeze({
     "history:read",
     // Switch bots on and off: act only, granted only beside BluBot (server order puts it last).
     "bot_live:write",
+    // The three voice boxes: act only, granted only beside Voice agents, in the server's order
+    // (bot_test:write and calendar_setup:write sit between them on the server; this package asks for
+    // neither).
+    "voice_edit:write",
+    "voice_live:write",
+    "voice_number:write",
   ].join(" "),
   authServerMetadataUrl: "https://iblusend.com/.well-known/oauth-authorization-server",
 });
@@ -377,6 +384,9 @@ async function validateSkill(pluginRoot, skillName, errors) {
   }
   if (builder?.liveScope && !contents.includes(renderBotLiveSection(builder))) {
     errors.push(`${skillName}: switch-on rules must exactly match the canonical artifact`);
+  }
+  if (builder?.actRights && !contents.includes(renderVoiceLiveSection(builder))) {
+    errors.push(`${skillName}: go-live rules must exactly match the canonical artifact`);
   }
   let frontmatter = "";
   if (!contents.startsWith("---\n")) {

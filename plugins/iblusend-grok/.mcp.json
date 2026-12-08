@@ -30,7 +30,10 @@
           "signals:write",
           "bookings:write",
           "history:read",
-          "bot_live:write"
+          "bot_live:write",
+          "voice_edit:write",
+          "voice_live:write",
+          "voice_number:write"
         ]
       }
     }

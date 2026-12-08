@@ -31,7 +31,7 @@ const REFUSALS = [
   "byok_required",
 ];
 
-test("every requested scope list ends with bot_live:write", async () => {
+test("every requested scope list carries bot_live:write right after history:read", async () => {
   const brand = JSON.parse(await read("brands/iblusend.json"));
   const claudeMcp = JSON.parse(await read("plugins/iblusend/.mcp.json"));
   const grokMcp = JSON.parse(await read("plugins/iblusend-grok/.mcp.json"));
@@ -40,11 +40,11 @@ test("every requested scope list ends with bot_live:write", async () => {
     claudeMcp.mcpServers.iblusend.oauth.scopes.split(" "),
     grokMcp.mcpServers.iblusend.oauth.scopes,
   ]) {
-    assert.equal(scopes.at(-1), "bot_live:write");
-    assert.equal(scopes.at(-2), "history:read");
+    // 1.6.0 adds the three voice rights after bot_live:write, in the server's order.
+    assert.equal(scopes[scopes.indexOf("history:read") + 1], "bot_live:write");
     assert.equal(scopes.filter((scope) => scope === "bot_live:write").length, 1);
   }
-  assert.equal(JSON.parse(await read("package.json")).version, "1.5.0");
+  assert.equal(JSON.parse(await read("package.json")).version, "1.6.0");
 });
 
 test("the bot area lists the switch and knowledge tools under their own scopes", () => {
