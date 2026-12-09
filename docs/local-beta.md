@@ -50,7 +50,7 @@ Record counts and tool names, not response payloads containing workspace or cont
 - API-key Read and act: exactly sixteen tools.
 - OAuth Read only and Read and act both discover the same fourteen messaging tools. Under Read only,
   each action tool returns `insufficient_scope` before validation or dispatch.
-- OAuth grants also discover the twenty-nine area tools. Each returns `insufficient_scope` unless its
+- OAuth grants also discover the thirty-two area tools. Each returns `insufficient_scope` unless its
   area was ticked on the Connect screen; template and campaign drafts also need Read and act.
 - A held-back tool call returns an MCP method/tool error before dispatch.
 - A hidden send argument, live iMessage probe, group creation, or group-media attempt is rejected.

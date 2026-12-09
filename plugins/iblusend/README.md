@@ -44,14 +44,14 @@ area is its own OAuth scope; a draft or act scope comes only with Read and act.
 |---|---|---|---|
 | Reports | `reports:read` | none | `get_report` |
 | Templates | `templates:read` | `templates:drafts:write` | `list_templates`, `get_template`, `create_template`, `update_template` |
-| Campaigns | `campaigns:read` | `campaigns:drafts:write` | `list_campaigns`, `get_campaign`, `list_campaign_audiences`, `create_campaign_draft`, `update_campaign_draft` |
+| Campaigns | `campaigns:read` | `campaigns:drafts:write` | `list_campaigns`, `get_campaign`, `list_campaign_audiences`, `draft_power_dialer_list`, `create_campaign_draft`, `update_campaign_draft`, `create_contact_list`, `add_to_contact_list` |
 | Calendar | `calendar:read` | none | `list_appointments`, `get_appointment`, `get_availability`, `list_meeting_types`, `draft_booking`, `draft_appointment_change` |
 | Invoices | `invoices:read` | `invoices:drafts:write` | `list_invoices`, `get_invoice`, `create_invoice_draft`, `update_invoice_draft` |
 | Contact edits | none | `contact_edits:write` | `create_contact`, `update_contact` |
 | iMessage extras | none | `signals:write` | `send_reaction`, `remove_reaction`, `send_typing_indicator`, `mark_read`, `send_voice_memo` |
 | Calendar booking | none | `bookings:write` | `book_appointment`, `change_appointment` |
 
-Every grant discovers these twenty-nine area tools. A call without its area returns
+Every grant discovers these thirty-two area tools. A call without its area returns
 `insufficient_scope`; the person reconnects and ticks that area. Connections made earlier keep
 what they granted. Nothing in the reports, templates, campaigns, calendar or invoices areas sends,
 launches, books or charges: a campaign launches only when the person presses Launch in the app, a
