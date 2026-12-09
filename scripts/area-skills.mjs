@@ -40,8 +40,8 @@ export const PLUGIN_AREAS = Object.freeze([
     label: "Campaigns",
     readScope: "campaigns:read",
     draftScope: "campaigns:drafts:write",
-    readTools: Object.freeze(["list_campaigns", "get_campaign", "list_campaign_audiences"]),
-    draftTools: Object.freeze(["create_campaign_draft", "update_campaign_draft"]),
+    readTools: Object.freeze(["list_campaigns", "get_campaign", "list_campaign_audiences", "draft_power_dialer_list"]),
+    draftTools: Object.freeze(["create_campaign_draft", "update_campaign_draft", "create_contact_list", "add_to_contact_list"]),
     actScope: null,
     actTools: Object.freeze([]),
   }),
@@ -261,12 +261,17 @@ function campaignsSkill(brand) {
   const area = PLUGIN_AREAS[2];
   return `${skillFrontmatter(
     area.skill,
-    `Read ${brand.package.displayName} campaigns and their results, and save a campaign draft after the person approves it. Only the person can launch it, in the app.`,
+    `Read ${brand.package.displayName} campaigns and their results, save a text campaign draft after the person approves it, and get a Power Dialer call list ready. Only the person launches a campaign or starts calling, in the app.`,
   )}
 # Campaigns
 
-Use this to review campaign results or to prepare a campaign draft. You cannot launch, pause or
-resume a campaign. A campaign launches only when the person presses Launch in the app.
+Use this to review campaign results, to prepare a text campaign draft, or to get a Power Dialer call
+list ready. You cannot launch, pause or resume a campaign, and you cannot place calls.
+A campaign launches only when the person presses Launch in the app. Calls start only when they press
+Start in the Power Dialer.
+
+A campaign sends texts. When the person wants to CALL a list (a dialer, call list, call blitz or
+call campaign), never make a campaign: use the Power Dialer tools below.
 
 ${renderAreaAccessSection(area)}## Tools
 
@@ -275,6 +280,10 @@ ${renderAreaAccessSection(area)}## Tools
 - ${code("list_campaign_audiences")} lists the contact groups and smart lists a campaign can go to.
 - ${code("create_campaign_draft")} saves a new draft. It sends nothing.
 - ${code("update_campaign_draft")} changes a draft. It sends nothing.
+- ${code("draft_power_dialer_list")} returns a link that opens the Power Dialer with a group or smart
+  list picked. It dials nothing and saves nothing.
+- ${code("create_contact_list")} makes a contact group of up to 250 contacts. ${code("add_to_contact_list")}
+  adds up to 250 people to one. Neither removes anyone, calls or sends.
 
 ## Draft workflow
 
@@ -288,9 +297,25 @@ ${renderAreaAccessSection(area)}## Tools
    check it and press Launch in the app. If ${code("app_url")} is empty, tell them to open the draft
    from Campaigns in the app.
 
+## Call list workflow
+
+1. Find the list with ${code("list_campaign_audiences")}. If the person named contacts instead, make a
+   list first with ${code("create_contact_list")}, after showing the name and who is on it.
+2. Call ${code("draft_power_dialer_list")} with exactly one of ${code("group_id")} or ${code("segment_id")}.
+3. Give the person ${code("app_url")} and say plainly: nothing was dialed; they check the list, choose
+   the calling line and press Start. If ${code("app_url")} is empty, tell them to open Power Dialer from
+   the calling menu.
+4. Read ${code("dial_plan")} to them. One Mac line places at most 100 FaceTime calls in any 24 hours.
+   That is a calling limit, not an upload limit: splitting a list into smaller lists does not raise it.
+   A bigger list runs over more days or on more lines.
+
 ## Limits
 
 - ${code("created: false")} means the same name and message already exist as a draft. Say so.
+- ${code("contact_list_name_taken")} names the existing list's ${code("list_id")}. Ask whether to add to it.
+- ${code("list_workflows_watching")} means a live workflow starts when someone enters a smart list, so a
+  new group member could start it. The person makes that list in the app.
+- Never say calls were placed or scheduled because you made a Power Dialer link.
 - ${code("campaign_not_draft")} means it was already launched. It cannot change here.
 - Never say a campaign was sent, scheduled to send, or launched because you saved a draft.
 - Results are as returned. Rates are whole percents of messages sent.

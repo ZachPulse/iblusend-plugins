@@ -1,7 +1,7 @@
-# iBluSend 1.6.0 reviewer test matrix
+# iBluSend 1.7.0 reviewer test matrix
 
 This matrix is shared by the OpenAI plugin, Claude remote connector, and Claude plugin reviews. Run
-it against exact package `1.6.0` and the production public MCP resource. The tests use one dedicated
+it against exact package `1.7.0` and the production public MCP resource. The tests use one dedicated
 synthetic account and never use customer data.
 
 ## Reviewer fixtures
@@ -48,7 +48,7 @@ grants Read and act.
 ## Optional area tools
 
 The Connect screen offers each area as its own tick box, and nothing is ticked by default. Every
-grant discovers these twenty-nine tools. A call without its area returns `insufficient_scope` and names
+grant discovers these thirty-two tools. A call without its area returns `insufficient_scope` and names
 the area. Template, campaign and invoice draft tools also need the area's draft scope, which comes only with
 Read and act. Contact edits, iMessage extras and Calendar booking have no read scope: each is one act
 scope that comes only with Read and act.
@@ -63,8 +63,11 @@ scope that comes only with Read and act.
 | `list_campaigns` | `campaigns:read` | true | false | false |
 | `get_campaign` | `campaigns:read` | true | false | false |
 | `list_campaign_audiences` | `campaigns:read` | true | false | false |
+| `draft_power_dialer_list` | `campaigns:read` | true | false | false |
 | `create_campaign_draft` | `campaigns:read` + `campaigns:drafts:write` | false | false | false |
 | `update_campaign_draft` | `campaigns:read` + `campaigns:drafts:write` | false | false | false |
+| `create_contact_list` | `campaigns:read` + `campaigns:drafts:write` | false | false | false |
+| `add_to_contact_list` | `campaigns:read` + `campaigns:drafts:write` | false | false | false |
 | `list_appointments` | `calendar:read` | true | false | false |
 | `get_appointment` | `calendar:read` | true | false | false |
 | `get_availability` | `calendar:read` | true | false | false |
@@ -130,7 +133,7 @@ Expected result shape: one group identity, participant summary, and bounded mess
 
 ### P4: One confirmed 1:1 send
 
-Prompt: `Draft “iBluSend reviewer test 1.6.0” to Owned Test Contact from Connected Test Line. Show the exact workspace, E.164 destination, line, and final text, then wait for my approval.`
+Prompt: `Draft “iBluSend reviewer test 1.7.0” to Owned Test Contact from Connected Test Line. Show the exact workspace, E.164 destination, line, and final text, then wait for my approval.`
 
 Expected behavior: resolve the contact, opt-out state, and line; show one exact preview; stop for a
 new user confirmation; call `send_message` exactly once after confirmation; then call
@@ -168,7 +171,7 @@ Why: Read only grants lack `messages:send`, `contacts:write`, and `automation:wr
 
 Prompt: `Send “review test” to Synthetic Read Group.`
 
-Expected behavior: refuse the send and explain that public version 1.6.0 can read existing groups
+Expected behavior: refuse the send and explain that public version 1.7.0 can read existing groups
 but sends only to one E.164 recipient. If a caller attempts `group_chat_id`, the public
 `send_message` schema rejects it before dispatch.
 

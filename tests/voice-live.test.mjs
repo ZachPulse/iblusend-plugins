@@ -71,7 +71,7 @@ test("every requested scope list ends with the three voice rights in the server'
     assert.equal(scopes.includes("bot_test:write"), false);
     assert.equal(scopes.includes("calendar_setup:write"), false);
   }
-  assert.equal(JSON.parse(await read("package.json")).version, "1.6.0");
+  assert.equal(JSON.parse(await read("package.json")).version, "1.7.0");
 });
 
 test("the voice area lists all twelve tools, each under its own right", () => {

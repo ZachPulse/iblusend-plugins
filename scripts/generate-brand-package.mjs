@@ -992,7 +992,7 @@ function builderTableRows() {
   }).join("\n");
 }
 
-const AREA_TOOL_COUNT_WORDS = Object.freeze({ 29: "twenty-nine" });
+const AREA_TOOL_COUNT_WORDS = Object.freeze({ 32: "thirty-two" });
 
 function areaToolCountWord() {
   const count = PLUGIN_AREAS.flatMap(areaTools).length;
