@@ -53,8 +53,8 @@ const ANSWERS = [
   "rate_limited",
 ];
 // The server's sign-in rule takes the rights in one fixed order. The plug-in leaves out bot_test:write
-// and calendar_setup:write, and keeps the rest in that order.
-const TAIL = ["history:read", "bot_live:write", "voice_edit:write", "voice_live:write", "voice_number:write"];
+// and keeps the rest in that order; calendar_setup:write (1.8.0) sits between the voice rights there.
+const TAIL = ["history:read", "bot_live:write", "voice_edit:write", "voice_live:write", "calendar_setup:write", "voice_number:write"];
 
 test("every requested scope list ends with the three voice rights in the server's order", async () => {
   const brand = JSON.parse(await read("brands/iblusend.json"));
@@ -69,9 +69,8 @@ test("every requested scope list ends with the three voice rights in the server'
     for (const scope of TAIL) assert.equal(scopes.filter((item) => item === scope).length, 1, scope);
     assert.ok(scopes.includes("voice:read"));
     assert.equal(scopes.includes("bot_test:write"), false);
-    assert.equal(scopes.includes("calendar_setup:write"), false);
   }
-  assert.equal(JSON.parse(await read("package.json")).version, "1.7.0");
+  assert.equal(JSON.parse(await read("package.json")).version, "1.8.0");
 });
 
 test("the voice area lists all twelve tools, each under its own right", () => {

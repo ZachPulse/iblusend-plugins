@@ -1,6 +1,6 @@
 # OpenAI universal plugin submission packet
 
-This packet is for the initial public review of iBluSend `1.7.0`. The submission serves both
+This packet is for the initial public review of iBluSend `1.8.0`. The submission serves both
 ChatGPT and Codex through the universal Plugins Directory. Preparing this file does not authorize
 creating a portal draft, submitting it for review, publishing it, or enabling iBluSend's OpenAI
 customer flag.
@@ -68,7 +68,7 @@ installation, but it is not the public MCP submission target.
 - OAuth discovery exposes exactly fourteen messaging tools for both access levels. Read-only grants can
   use eleven read tools; the three action tools return `insufficient_scope` before validation
   or dispatch when the grant lacks write scopes.
-- OAuth discovery also exposes thirty-two optional area tools (reports, templates, campaigns,
+- OAuth discovery also exposes thirty-three optional area tools (reports, templates, campaigns,
   calendar, invoices, contact edits, iMessage extras, calendar booking). Each runs only when the
   person ticked its area on the Connect screen; drafts and the three act areas also need Read and
   act. No read or draft area tool sends, launches, books or charges. The act areas reach only
@@ -93,13 +93,13 @@ served token requires a separate platform change and deployment gate.
 
 ## Review tests and release notes
 
-Use [reviewer-test-matrix.md](reviewer-test-matrix.md). It contains the exact fourteen messaging tools, the thirty-two area tools,
+Use [reviewer-test-matrix.md](reviewer-test-matrix.md). It contains the exact fourteen messaging tools, the thirty-three area tools,
 five positive cases, three negative cases, fixture requirements, expected result shapes, and reset
 steps.
 
 Release notes:
 
-> Initial public submission of iBluSend 1.7.0. The plugin connects one consented iBluSend workspace
+> Initial public submission of iBluSend 1.8.0. The plugin connects one consented iBluSend workspace
 > to eleven read tools and three separately scoped action tools, plus optional areas the person ticks
 > on the Connect screen: reports, templates, campaigns, calendar, invoices, contact edits, iMessage
 > extras and calendar booking. It includes guarded inbox
@@ -110,6 +110,6 @@ Release notes:
 ## Final gate
 
 Before selecting **Submit for Review**, rerun the package validators, complete every case in the
-shared test matrix against exact version `1.7.0`, verify all public URLs, confirm the secure reviewer
+shared test matrix against exact version `1.8.0`, verify all public URLs, confirm the secure reviewer
 credentials, and record the exact Git commit. Submission, reviewer-requested behavior changes,
 publication, and the OpenAI customer flag each remain separate owner approvals.

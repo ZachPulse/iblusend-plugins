@@ -24,7 +24,10 @@ engine, does not bypass iBluSend compliance controls, and does not ship credenti
 
 ## Repository status
 
-Version `1.7.0` teaches the campaigns skill the Power Dialer: `draft_power_dialer_list` returns a link
+Version `1.8.0` teaches the calendar skill the booking texts: `list_reminder_settings` reads which
+texts bookings send, and `update_reminder_settings` changes one (on or off, timing, channel, or a
+meeting type's own words) after the owner says yes to a preview. It asks for one new box beside
+Calendar, Read and act and workspace owner only: Calendar setup (`calendar_setup:write`). Version 1.7.0 taught the campaigns skill the Power Dialer: `draft_power_dialer_list` returns a link
 that opens the Power Dialer with a group or smart list picked (it dials nothing), and
 `create_contact_list` and `add_to_contact_list` make or grow a contact group. A call list never goes
 in a campaign. No new boxes: they sit in Campaigns. Version 1.6.0 taught the voice agents skill every server voice tool, and asks for three new

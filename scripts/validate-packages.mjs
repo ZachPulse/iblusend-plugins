@@ -13,6 +13,7 @@ import {
   PLUGIN_AREAS,
   renderAreaAccessSection,
   renderApprovedContactsSection,
+  renderCalendarSetupSection,
 } from "./area-skills.mjs";
 import {
   BUILDER_AREAS,
@@ -119,11 +120,12 @@ const IBLUSEND_CLAUDE_OAUTH = Object.freeze({
     "history:read",
     // Switch bots on and off: act only, granted only beside BluBot (server order puts it last).
     "bot_live:write",
-    // The three voice boxes: act only, granted only beside Voice agents, in the server's order
-    // (bot_test:write and calendar_setup:write sit between them on the server; this package asks for
-    // neither).
+    // The three voice boxes: act only, granted only beside Voice agents, in the server's order, with
+    // Calendar setup (calendar_setup:write, act only, beside Calendar, owner only) where the server
+    // puts it. bot_test:write sits before them on the server; this package does not ask for it.
     "voice_edit:write",
     "voice_live:write",
+    "calendar_setup:write",
     "voice_number:write",
   ].join(" "),
   authServerMetadataUrl: "https://iblusend.com/.well-known/oauth-authorization-server",
@@ -371,6 +373,9 @@ async function validateSkill(pluginRoot, skillName, errors) {
   const area = AREAS_BY_SKILL.get(skillName);
   if (area && !contents.includes(renderAreaAccessSection(area))) {
     errors.push(`${skillName}: area access rules must exactly match the canonical artifact`);
+  }
+  if (area?.setupRight && !contents.includes(renderCalendarSetupSection(area))) {
+    errors.push(`${skillName}: reminder change rules must exactly match the canonical artifact`);
   }
   if (area?.actScope && !contents.includes(renderApprovedContactsSection())) {
     errors.push(`${skillName}: approved-contact rules must exactly match the canonical artifact`);
