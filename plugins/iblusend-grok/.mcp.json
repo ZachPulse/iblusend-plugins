@@ -33,6 +33,7 @@
           "bot_live:write",
           "voice_edit:write",
           "voice_live:write",
+          "calendar_setup:write",
           "voice_number:write"
         ]
       }

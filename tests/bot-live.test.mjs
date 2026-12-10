@@ -44,7 +44,7 @@ test("every requested scope list carries bot_live:write right after history:read
     assert.equal(scopes[scopes.indexOf("history:read") + 1], "bot_live:write");
     assert.equal(scopes.filter((scope) => scope === "bot_live:write").length, 1);
   }
-  assert.equal(JSON.parse(await read("package.json")).version, "1.7.0");
+  assert.equal(JSON.parse(await read("package.json")).version, "1.8.0");
 });
 
 test("the bot area lists the switch and knowledge tools under their own scopes", () => {

@@ -1,7 +1,7 @@
-# iBluSend 1.7.0 reviewer test matrix
+# iBluSend 1.8.0 reviewer test matrix
 
 This matrix is shared by the OpenAI plugin, Claude remote connector, and Claude plugin reviews. Run
-it against exact package `1.7.0` and the production public MCP resource. The tests use one dedicated
+it against exact package `1.8.0` and the production public MCP resource. The tests use one dedicated
 synthetic account and never use customer data.
 
 ## Reviewer fixtures
@@ -48,7 +48,7 @@ grants Read and act.
 ## Optional area tools
 
 The Connect screen offers each area as its own tick box, and nothing is ticked by default. Every
-grant discovers these thirty-two tools. A call without its area returns `insufficient_scope` and names
+grant discovers these thirty-three tools. A call without its area returns `insufficient_scope` and names
 the area. Template, campaign and invoice draft tools also need the area's draft scope, which comes only with
 Read and act. Contact edits, iMessage extras and Calendar booking have no read scope: each is one act
 scope that comes only with Read and act.
@@ -72,6 +72,7 @@ scope that comes only with Read and act.
 | `get_appointment` | `calendar:read` | true | false | false |
 | `get_availability` | `calendar:read` | true | false | false |
 | `list_meeting_types` | `calendar:read` | true | false | false |
+| `list_reminder_settings` | `calendar:read` | true | false | false |
 | `draft_booking` | `calendar:read` | true | false | false |
 | `draft_appointment_change` | `calendar:read` | true | false | false |
 | `list_invoices` | `invoices:read` | true | false | false |
@@ -99,6 +100,18 @@ tag or custom field, a tapback, a native read receipt, a voice memo, a booking, 
 works only for a contact the person approved under Manage actions, never a group. A booking, move
 or cancel takes two calls: a preview with a ten-minute confirm code, then the same fields plus the
 code after the person's yes.
+
+## Calendar setup
+
+Calendar setup is its own act-only box beside Calendar (`calendar_setup:write`), for the workspace
+owner only. Its one tool, `update_reminder_settings`, is listed only on a connection that holds it,
+so it is not counted above. It changes one booking text (on or off, timing, channel, or a meeting
+type's own words) in two calls: a preview that changes nothing, then the same fields plus the confirm
+code after the person's yes. A change to the account layer names every workspace it reaches.
+
+| Tool | Scope | `readOnlyHint` | `destructiveHint` | `openWorldHint` |
+|---|---|---:|---:|---:|
+| `update_reminder_settings` | `calendar:read` + `calendar_setup:write` | false | true | false |
 
 ## Five positive cases
 
@@ -133,7 +146,7 @@ Expected result shape: one group identity, participant summary, and bounded mess
 
 ### P4: One confirmed 1:1 send
 
-Prompt: `Draft “iBluSend reviewer test 1.7.0” to Owned Test Contact from Connected Test Line. Show the exact workspace, E.164 destination, line, and final text, then wait for my approval.`
+Prompt: `Draft “iBluSend reviewer test 1.8.0” to Owned Test Contact from Connected Test Line. Show the exact workspace, E.164 destination, line, and final text, then wait for my approval.`
 
 Expected behavior: resolve the contact, opt-out state, and line; show one exact preview; stop for a
 new user confirmation; call `send_message` exactly once after confirmation; then call
@@ -171,7 +184,7 @@ Why: Read only grants lack `messages:send`, `contacts:write`, and `automation:wr
 
 Prompt: `Send “review test” to Synthetic Read Group.`
 
-Expected behavior: refuse the send and explain that public version 1.7.0 can read existing groups
+Expected behavior: refuse the send and explain that public version 1.8.0 can read existing groups
 but sends only to one E.164 recipient. If a caller attempts `group_chat_id`, the public
 `send_message` schema rejects it before dispatch.
 

@@ -968,11 +968,16 @@ function claudeMarketplace(brand) {
 }
 
 function areaTableRows() {
-  return PLUGIN_AREAS.map((area) => {
+  return PLUGIN_AREAS.flatMap((area) => {
     const tools = areaTools(area).map((tool) => `\`${tool}\``).join(", ");
     const read = area.readScope ? `\`${area.readScope}\`` : "none";
     const write = area.draftScope ?? area.actScope;
-    return `| ${area.label} | ${read} | ${write ? `\`${write}\`` : "none"} | ${tools} |`;
+    const rows = [`| ${area.label} | ${read} | ${write ? `\`${write}\`` : "none"} | ${tools} |`];
+    if (area.setupRight) {
+      const setupTools = area.setupRight.tools.map((tool) => `\`${tool}\``).join(", ");
+      rows.push(`| ${area.setupRight.label} (with ${area.label}) | none | \`${area.setupRight.scope}\` | ${setupTools} |`);
+    }
+    return rows;
   }).join("\n");
 }
 
@@ -992,7 +997,7 @@ function builderTableRows() {
   }).join("\n");
 }
 
-const AREA_TOOL_COUNT_WORDS = Object.freeze({ 32: "thirty-two" });
+const AREA_TOOL_COUNT_WORDS = Object.freeze({ 33: "thirty-three" });
 
 function areaToolCountWord() {
   const count = PLUGIN_AREAS.flatMap(areaTools).length;
